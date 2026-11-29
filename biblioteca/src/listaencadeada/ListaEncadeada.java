@@ -2,8 +2,10 @@ package listaencadeada;
 
 import colecao.IColecao;
 import java.util.Comparator;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-public class ListaEncadeada<T> implements IColecao<T> {
+public class ListaEncadeada<T> implements IColecao<T>, Iterable<T> {
 
     private No<T> prim;
     private No<T> ult;
@@ -135,6 +137,29 @@ public class ListaEncadeada<T> implements IColecao<T> {
     @Override
     public int quantidadeNos() {
         return this.quant;
+    }
+
+    // Percorre a lista do primeiro ao último nó (usado no for-each)
+    @Override
+    public Iterator<T> iterator() {
+        return new Iterator<T>() {
+            private No<T> atual = prim;
+
+            @Override
+            public boolean hasNext() {
+                return atual != null;
+            }
+
+            @Override
+            public T next() {
+                if (atual == null) {
+                    throw new NoSuchElementException();
+                }
+                T valor = atual.getValor();
+                atual = atual.getProx();
+                return valor;
+            }
+        };
     }
 
     @Override

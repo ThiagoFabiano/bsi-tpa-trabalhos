@@ -18,7 +18,7 @@ TRABALHO3_SRC := $(shell find $(TRABALHO3_DIR)/src -name '*.java')
 APP_CP := bin:../../$(BIBLIOTECA_BIN)
 
 .PHONY: all biblioteca contatos trabalho-3 executar-contatos executar-trabalho-3 \
-        gerar gerar-ordenados gerar-balanceados limpar
+        preprocessar-trabalho-3 gerar gerar-ordenados gerar-balanceados limpar
 
 all: biblioteca contatos trabalho-3
 
@@ -54,6 +54,10 @@ endif
 
 executar-trabalho-3: trabalho-3
 	cd $(TRABALHO3_DIR) && java -cp $(APP_CP) app.Main
+
+# Calcula confiança e lift a partir dos dados reais (apps/trabalho-3/dados-reais) e grava dados/produtos.csv e dados/arestas.csv.
+preprocessar-trabalho-3: trabalho-3
+	cd $(TRABALHO3_DIR) && java -cp $(APP_CP) util.PreProcessamento
 
 limpar:
 	rm -rf $(BIBLIOTECA_BIN) $(CONTATOS_DIR)/bin $(TRABALHO3_DIR)/bin
