@@ -74,11 +74,11 @@ Linhas fora desse formato são ignoradas. Não pode haver dois contatos com o me
 
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/ThiagoFabiano/TPA.git
-   cd TPA
+   git clone https://github.com/ThiagoFabiano/bsi-tpa-trabalhos.git
+   cd bsi-tpa-trabalhos
    ```
 
-   O código como foi entregue em cada trabalho está na branch correspondente (`trabalho2`, `trabalho3`).
+   A branch `main` está na versão do Trabalho 3. A versão entregue em cada trabalho fica marcada por uma tag (`trabalho-1`, `trabalho-2` e `trabalho-3`); para abrir uma delas, use por exemplo `git checkout trabalho-2`.
 
 2. **A partir da raiz do repositório**, compile e execute com o `make` (precisa do `make` instalado; no Windows, use o Git Bash ou o WSL):
    ```bash
